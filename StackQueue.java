@@ -7,7 +7,7 @@ public class StackQueue {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int t = Integer.parseInt(sc.nextLine().trim());     // number of test cases
+        int t = Integer.parseInt(sc.nextLine().trim());     
 
         for (int i = 0; i < t; i++) {
             String line = sc.nextLine();
@@ -19,19 +19,19 @@ public class StackQueue {
                 char ch = line.charAt(j);
 
                 if (Character.isLetter(ch)) {
-                    stack.push(ch);                          // letter: push onto the stack
+                    stack.push(ch);                         
                 } else if (ch == '*') {
-                    if (!stack.isEmpty())                    // asterisk: pop, then enqueue
+                    if (!stack.isEmpty())                    
                         queue.add(stack.pop());
                 }
             }
 
-            // stack is printed from top to bottom, queue from front to rear
+            
             System.out.println(format(stack) + " " + format(queue));
         }
     }
 
-    // prints items as: [ A B C ]   (an empty collection prints as: [ ])
+   
     static String format(Iterable<Character> items) {
         StringBuilder sb = new StringBuilder("[ ");
         for (char c : items)
